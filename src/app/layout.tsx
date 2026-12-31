@@ -70,7 +70,8 @@ export default function RootLayout({
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "123/4, Balaji Nagar, 11th Cross, Thigalarapalya Main Road, Peenya 2nd Stage",
+      streetAddress:
+        "123/4, Balaji Nagar, 11th Cross, Thigalarapalya Main Road, Peenya 2nd Stage",
       addressLocality: "Bengaluru",
       addressRegion: "Karnataka",
       postalCode: "560058",
@@ -83,7 +84,10 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${manrope.variable} ${inter.variable}`}
     >
-      <body className="bg-[#F7F8FA] text-[#171C25] antialiased selection:bg-[#F07835] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="bg-[#F7F8FA] text-[#171C25] antialiased selection:bg-[#F07835] selection:text-white"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
