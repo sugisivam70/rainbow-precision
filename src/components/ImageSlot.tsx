@@ -14,6 +14,7 @@ export function ImageSlot({
   theme = "dark",
   parallax = false,
   clipReveal = true,
+  eager = false,
   labelOverride,
 }: {
   slotId: string;
@@ -22,6 +23,7 @@ export function ImageSlot({
   theme?: "dark" | "light";
   parallax?: boolean;
   clipReveal?: boolean;
+  eager?: boolean;
   labelOverride?: string;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -53,10 +55,10 @@ export function ImageSlot({
       if (parallax && inner && window.innerWidth >= 768) {
         gsap.fromTo(
           inner,
-          { yPercent: -6, scale: 1.05 },
+          { yPercent: -5, scale: 1.06 },
           {
-            yPercent: 6,
-            scale: 1,
+            yPercent: 5,
+            scale: 1.02,
             ease: "none",
             scrollTrigger: {
               trigger: frame,
@@ -75,7 +77,7 @@ export function ImageSlot({
   const title = labelOverride || slot?.title || "Visual Slot";
   const spec = slot?.spec || "Reserved Visual Frame";
   const aspect = slot?.aspect || "16:9";
-  const isReady = slot?.ready && slot?.src;
+  const isReady = Boolean(slot?.ready && slot?.src);
 
   const isDark = theme === "dark";
 
@@ -90,28 +92,27 @@ export function ImageSlot({
       } ${aspectClass} ${className}`}
     >
       {isReady ? (
-        <div ref={innerRef} className="h-full w-full">
+        <div ref={innerRef} className="relative h-full w-full">
           <img
             src={slot.src}
             alt={title}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
             className="h-full w-full object-cover"
           />
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 bg-[#101C35]/78 backdrop-blur-sm border border-[#B7C1CF]/20 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#B7C1CF]">
+            Illustrative Visual
+          </span>
         </div>
       ) : (
-        /* Clean architectural empty image placeholder — ready for generated asset drop-in */
         <div
           ref={innerRef}
           aria-label={`${title} — image slot reserved`}
           className="relative h-full w-full bg-blueprint-dark flex flex-col justify-between p-5 sm:p-6"
         >
-          {/* Subtle Midnight -> Aerospace radial depth */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(56,105,232,0.18),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(240,120,53,0.10),transparent_50%)]"
           />
-
-          {/* Registration corner crosshairs */}
           <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-[#3869E8]/70" />
           <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-[#3869E8]/70" />
           <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-[#F07835]/70" />

@@ -85,10 +85,16 @@ export function HomeClient() {
         ref={heroRef}
         className="relative min-h-screen flex items-center bg-[#101C35] text-white pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-blueprint-dark"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(56,105,232,0.22),transparent_50%),radial-gradient(circle_at_12%_85%,rgba(240,120,53,0.10),transparent_45%)]"
-        />
+        {/* Full-bleed Hero Facility Background Image + Midnight Navy Vignette */}
+        <div className="absolute inset-0 pointer-events-none z-0">
+          <img
+            src="/images/redesign/hero-bg-facility.webp"
+            alt="Illustrative modern CNC manufacturing facility interior"
+            className="h-full w-full object-cover object-center opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#101C35]/95 via-[#101C35]/80 to-[#101C35]/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101C35] via-transparent to-[#101C35]/60" />
+        </div>
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -161,6 +167,7 @@ export function HomeClient() {
                 aspectClass="aspect-[16/11]"
                 theme="dark"
                 clipReveal={false}
+                eager
               />
 
               {/* Subtle Floating Machine Capability Indicators */}
